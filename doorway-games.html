@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DW_Games — Doorway Games Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#090708;--bg2:#100c0e;--bg3:#181214;
+  --accent:#b366cc;--accent2:#7a2d9a;--gold:#c4883a;
+  --text:#e8ddd5;--muted:#6e6068;
+  --border:rgba(179,102,204,0.15);--borderg:rgba(196,136,58,0.12)
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Jost',sans-serif;font-weight:300;letter-spacing:0.03em;overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:1.4rem 3.5rem;background:linear-gradient(to bottom,rgba(9,7,8,0.98),transparent);border-bottom:1px solid transparent;transition:all 0.4s}
+nav.scrolled{background:rgba(9,7,8,0.97);border-bottom:1px solid var(--border)}
+.logo-wrap{display:flex;align-items:center;gap:1rem;text-decoration:none}
+.logo-icon{width:48px;height:48px;background:#111;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.logo-text{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:300;letter-spacing:0.2em;color:var(--text)}
+.logo-text span{color:var(--accent)}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:0.7rem;font-weight:400;letter-spacing:0.2em;text-transform:uppercase;transition:color 0.3s;cursor:pointer}
+.nav-links a:hover{color:var(--accent)}
+.nav-cta{background:transparent;border:1px solid var(--accent);color:var(--accent);padding:0.45rem 1.3rem;font-family:'Jost',sans-serif;font-size:0.68rem;letter-spacing:0.18em;text-transform:uppercase;cursor:pointer;transition:all 0.3s}
+.nav-cta:hover{background:var(--accent);color:#fff}
+
+/* HERO */
+#hero{height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 55%,rgba(122,45,154,0.18) 0%,transparent 65%),radial-gradient(ellipse 40% 40% at 20% 80%,rgba(196,136,58,0.06) 0%,transparent 60%),radial-gradient(ellipse 30% 30% at 80% 20%,rgba(179,102,204,0.08) 0%,transparent 60%);pointer-events:none}
+.hero-vline{position:absolute;left:50%;top:0;width:1px;height:100%;background:linear-gradient(to bottom,transparent 0%,rgba(179,102,204,0.25) 30%,rgba(179,102,204,0.1) 70%,transparent 100%);pointer-events:none}
+.hero-content{text-align:center;position:relative;z-index:1;padding:2rem;animation:fadeUp 1s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.hero-eye{font-size:0.62rem;letter-spacing:0.5em;text-transform:uppercase;color:var(--accent);margin-bottom:2.2rem;opacity:0.85}
+h1.hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(3.5rem,9vw,7.5rem);font-weight:300;line-height:0.95;letter-spacing:0.02em;margin-bottom:0.3rem}
+h1.hero-title em{font-style:italic;color:var(--accent)}
+.hero-sub-title{font-family:'Cormorant Garamond',serif;font-size:clamp(1.4rem,3vw,2.2rem);font-weight:300;font-style:italic;color:var(--muted);margin-bottom:2rem;letter-spacing:0.05em}
+.hero-desc{font-size:0.82rem;color:var(--muted);letter-spacing:0.1em;max-width:400px;margin:0 auto 3rem;line-height:1.9}
+.hero-btns{display:flex;gap:1rem;justify-content:center}
+.btn-p{background:var(--accent);color:#fff;border:none;padding:0.9rem 2.4rem;font-family:'Jost',sans-serif;font-size:0.7rem;letter-spacing:0.22em;text-transform:uppercase;cursor:pointer;font-weight:400;transition:all 0.3s}
+.btn-p:hover{background:var(--accent2);transform:translateY(-2px)}
+.btn-g{background:transparent;border:1px solid var(--border);color:var(--text);padding:0.9rem 2.4rem;font-family:'Jost',sans-serif;font-size:0.7rem;letter-spacing:0.22em;text-transform:uppercase;cursor:pointer;transition:all 0.3s}
+.btn-g:hover{border-color:var(--accent);color:var(--accent)}
+.hero-scroll{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:0.5rem;color:var(--muted);font-size:0.58rem;letter-spacing:0.35em;text-transform:uppercase;animation:bob 2.5s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(7px)}}
+.scroll-bar{width:1px;height:45px;background:linear-gradient(to bottom,var(--accent),transparent)}
+
+/* SECTIONS */
+section{padding:7rem 3.5rem}
+.sec-label{font-size:0.6rem;letter-spacing:0.45em;text-transform:uppercase;color:var(--accent);margin-bottom:0.8rem;display:flex;align-items:center;gap:0.8rem}
+.sec-label::after{content:'';width:50px;height:1px;background:var(--accent);opacity:0.35}
+h2.sec-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3rem);font-weight:300;line-height:1.15;margin-bottom:1rem}
+.inner{max-width:1100px;margin:0 auto}
+
+/* ABOUT */
+#about{background:var(--bg2)}
+.about-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:6rem;align-items:start;margin-top:3.5rem}
+.about-p{color:var(--muted);line-height:1.95;font-size:0.85rem;margin-bottom:1.1rem}
+.about-p strong{color:var(--text);font-weight:400}
+.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--border)}
+.scard{background:var(--bg3);padding:2rem 1.5rem}
+.snum{font-family:'Cormorant Garamond',serif;font-size:3.2rem;font-weight:300;color:var(--accent);line-height:1}
+.slabel{font-size:0.62rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--muted);margin-top:0.3rem}
+.about-tags{display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:2rem}
+.tag{font-size:0.62rem;letter-spacing:0.18em;text-transform:uppercase;padding:0.35rem 0.9rem;border:1px solid var(--border);color:var(--muted);transition:all 0.3s}
+.tag:hover{border-color:var(--accent);color:var(--accent)}
+
+/* GAMES */
+#games{background:var(--bg)}
+.games-hdr{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:3rem}
+.view-all{font-size:0.62rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--accent);cursor:pointer;display:flex;align-items:center;gap:0.4rem;background:none;border:none;font-family:'Jost',sans-serif}
+.view-all::after{content:'→'}
+.games-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--border)}
+.gc{position:relative;overflow:hidden;cursor:pointer;min-height:480px}
+.gc:hover .gc-img-wrap{transform:scale(1.05)}
+.gc:hover .gc-overlay{background:linear-gradient(to top,rgba(9,7,8,0.99) 0%,rgba(9,7,8,0.5) 55%,rgba(9,7,8,0.1) 100%)}
+.gc-img-wrap{width:100%;height:100%;transition:transform 0.6s ease;position:absolute;inset:0}
+.gc-bg1{width:100%;height:100%;background:linear-gradient(145deg,#1a0820 0%,#2d0f38 30%,#1f0828 60%,#0f0515 100%)}
+.gc-bg2{width:100%;height:100%;background:linear-gradient(145deg,#080d1a 0%,#0f1830 30%,#0a1225 60%,#050810 100%)}
+.gc-deco{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0.18}
+.gc-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(9,7,8,0.97) 0%,rgba(9,7,8,0.4) 50%,transparent 100%);transition:background 0.4s;display:flex;flex-direction:column;justify-content:flex-end;padding:2.2rem}
+.gc-badge{position:absolute;top:1.5rem;left:1.5rem;background:var(--accent);color:#fff;font-size:0.56rem;letter-spacing:0.25em;text-transform:uppercase;padding:0.28rem 0.7rem;font-weight:400}
+.gc-new{position:absolute;top:1.5rem;right:1.5rem;border:1px solid var(--gold);color:var(--gold);font-size:0.56rem;letter-spacing:0.25em;text-transform:uppercase;padding:0.28rem 0.7rem}
+.gc-genre{font-size:0.58rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--accent);margin-bottom:0.5rem;opacity:0.85}
+.gc-title{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:300;line-height:1.15;margin-bottom:0.6rem}
+.gc-desc{font-size:0.75rem;color:var(--muted);line-height:1.75;margin-bottom:1.2rem;max-width:380px}
+.gc-footer{display:flex;align-items:center;justify-content:space-between}
+.gc-price{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--gold);font-weight:300}
+.gc-btn{font-size:0.62rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:0.35rem;background:none;border:none;font-family:'Jost',sans-serif;cursor:pointer;transition:gap 0.2s}
+.gc-btn:hover{gap:0.7rem}
+.gc-btn::after{content:'→'}
+
+/* FEATURES */
+#features{background:var(--bg3)}
+.feat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:3rem;background:var(--border)}
+.feat{background:var(--bg2);padding:2.5rem 1.8rem;border-bottom:2px solid transparent;transition:border-color 0.3s}
+.feat:hover{border-bottom-color:var(--accent)}
+.feat-icon{width:36px;height:36px;margin-bottom:1.5rem;opacity:0.6;transition:opacity 0.3s}
+.feat:hover .feat-icon{opacity:1}
+.feat-title{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:400;margin-bottom:0.7rem}
+.feat-text{font-size:0.75rem;color:var(--muted);line-height:1.85}
+
+/* BLOG */
+#blog{background:var(--bg2)}
+.blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:3rem;background:var(--border)}
+.bc{background:var(--bg);padding:2.5rem 2rem;cursor:pointer;transition:background 0.3s}
+.bc:hover{background:var(--bg3)}
+.bc-date{font-size:0.6rem;letter-spacing:0.25em;color:var(--muted);margin-bottom:1rem;text-transform:uppercase}
+.bc-title{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:300;line-height:1.4;margin-bottom:0.8rem}
+.bc-text{font-size:0.76rem;color:var(--muted);line-height:1.8;margin-bottom:1.4rem}
+.bc-link{font-size:0.6rem;letter-spacing:0.22em;color:var(--accent);text-transform:uppercase;display:flex;align-items:center;gap:0.3rem;transition:gap 0.2s}
+.bc:hover .bc-link{gap:0.6rem}
+.bc-link::after{content:'→'}
+
+/* CONTACT */
+#contact{background:var(--bg)}
+.contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:start}
+.contact-left p{color:var(--muted);font-size:0.83rem;line-height:1.9;margin-bottom:2.5rem}
+.contact-links{display:flex;flex-direction:column;gap:1px;background:var(--border)}
+.cl-item{background:var(--bg2);padding:1.3rem 1.5rem;display:flex;align-items:center;justify-content:space-between;transition:background 0.3s}
+.cl-item:hover{background:var(--bg3)}
+.cl-label{font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted)}
+.cl-val{font-size:0.83rem;color:var(--accent)}
+.form-group{margin-bottom:1.2rem}
+.form-group label{display:block;font-size:0.6rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--muted);margin-bottom:0.5rem}
+.form-group input,.form-group textarea,.form-group select{width:100%;background:var(--bg2);border:1px solid var(--border);color:var(--text);padding:0.85rem 1rem;font-family:'Jost',sans-serif;font-size:0.82rem;font-weight:300;letter-spacing:0.05em;outline:none;transition:border-color 0.3s;resize:none}
+.form-group input:focus,.form-group textarea:focus{border-color:var(--accent)}
+.form-group select{appearance:none;cursor:pointer}
+.form-group select option{background:var(--bg2);color:var(--text)}
+.form-submit{width:100%;background:var(--accent);border:none;color:#fff;padding:1rem;font-family:'Jost',sans-serif;font-size:0.7rem;letter-spacing:0.22em;text-transform:uppercase;cursor:pointer;transition:background 0.3s;margin-top:0.5rem}
+.form-submit:hover{background:var(--accent2)}
+
+/* FOOTER */
+footer{background:var(--bg2);border-top:1px solid var(--border);padding:3rem 3.5rem 2rem}
+.footer-inner{max-width:1100px;margin:0 auto}
+.footer-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:2rem;padding-bottom:2rem;border-bottom:1px solid var(--border)}
+.footer-logo{font-family:'Cormorant Garamond',serif;font-size:1.2rem;letter-spacing:0.15em;color:var(--text)}
+.footer-logo span{color:var(--accent)}
+.footer-links{display:flex;gap:2rem}
+.footer-links a{font-size:0.62rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);text-decoration:none;cursor:pointer;transition:color 0.3s}
+.footer-links a:hover{color:var(--accent)}
+.age-badge{border:1px solid var(--muted);color:var(--muted);font-size:0.6rem;letter-spacing:0.1em;padding:0.25rem 0.6rem}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center}
+.footer-copy{font-size:0.65rem;color:var(--muted);letter-spacing:0.1em}
+.divider{width:100%;height:1px;background:linear-gradient(to right,transparent,var(--border),transparent)}
+
+/* AGE GATE */
+#agegate{position:fixed;inset:0;background:rgba(9,7,8,0.98);z-index:999;display:flex;align-items:center;justify-content:center}
+.ag-box{text-align:center;max-width:420px;padding:3rem;border:1px solid var(--border)}
+.ag-logo{font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:300;margin-bottom:0.5rem;letter-spacing:0.1em;color:var(--text)}
+.ag-logo span{color:var(--accent)}
+.ag-sub{font-size:0.65rem;letter-spacing:0.35em;text-transform:uppercase;color:var(--muted);margin-bottom:2.5rem}
+.ag-title{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:300;margin-bottom:0.8rem}
+.ag-text{font-size:0.78rem;color:var(--muted);line-height:1.8;margin-bottom:2.5rem}
+.ag-btns{display:flex;gap:1rem;justify-content:center}
+.ag-yes{background:var(--accent);color:#fff;border:none;padding:0.85rem 2rem;font-family:'Jost',sans-serif;font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;cursor:pointer;transition:background 0.3s}
+.ag-yes:hover{background:var(--accent2)}
+.ag-no{background:transparent;border:1px solid var(--border);color:var(--muted);padding:0.85rem 2rem;font-family:'Jost',sans-serif;font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;cursor:pointer}
+
+@media(max-width:768px){
+  nav{padding:1rem 1.5rem}
+  .nav-links,.nav-cta{display:none}
+  section{padding:4rem 1.5rem}
+  .about-grid,.contact-wrap{grid-template-columns:1fr;gap:3rem}
+  .games-grid{grid-template-columns:1fr}
+  .feat-grid,.blog-grid{grid-template-columns:1fr 1fr}
+  footer{padding:2rem 1.5rem}
+  .footer-top{flex-direction:column;gap:1.5rem;text-align:center}
+  .footer-bottom{flex-direction:column;gap:0.5rem;text-align:center}
+}
+@media(max-width:480px){
+  .feat-grid,.blog-grid{grid-template-columns:1fr}
+  .about-stats{grid-template-columns:1fr 1fr}
+  .hero-btns{flex-direction:column;align-items:center}
+}
+</style>
+</head>
+<body>
+
+<!-- AGE GATE -->
+<div id="agegate">
+  <div class="ag-box">
+    <div class="ag-logo">DW<span>_</span>Games</div>
+    <div class="ag-sub">— Doorway Games Studio —</div>
+    <div class="ag-title">Вход только для взрослых</div>
+    <div class="ag-text">Этот сайт содержит материалы для аудитории 18+. Нажимая «Войти», вы подтверждаете, что вам исполнилось 18 лет.</div>
+    <div class="ag-btns">
+      <button class="ag-yes" onclick="document.getElementById('agegate').style.display='none'">Мне 18+ — Войти</button>
+      <button class="ag-no" onclick="document.body.innerHTML='<div style=\'display:flex;align-items:center;justify-content:center;height:100vh;font-family:sans-serif;color:#fff;background:#090708\'>Доступ закрыт</div>'">Мне нет 18</button>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav id="mainnav">
+  <a href="#hero" class="logo-wrap">
+    <div class="logo-icon">
+      <svg viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg" width="38" height="38">
+        <rect x="4" y="3" width="22" height="32" rx="1" fill="#1a1020" stroke="#b366cc" stroke-width="0.8"/>
+        <rect x="8" y="7" width="14" height="24" rx="0.5" fill="#0a0810"/>
+        <rect x="26" y="8" width="8" height="22" rx="0.5" fill="#1a1020" stroke="#b366cc" stroke-width="0.6"/>
+        <circle cx="24" cy="19" r="1.5" fill="#b366cc" opacity="0.8"/>
+        <text x="7" y="16" font-family="sans-serif" font-size="5" font-weight="700" fill="#b366cc" opacity="0.9">DW</text>
+        <text x="6" y="27" font-family="sans-serif" font-size="4" font-weight="400" fill="#6e6068">GAMES</text>
+      </svg>
+    </div>
+    <div class="logo-text">DW<span>_</span>Games</div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">О студии</a></li>
+    <li><a href="#games">Игры</a></li>
+    <li><a href="#features">Подход</a></li>
+    <li><a href="#blog">Блог</a></li>
+    <li><a href="#contact">Контакт</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Написать нам</button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-vline"></div>
+  <div class="hero-content">
+    <div class="hero-eye">— Adult Game Studio —</div>
+    <h1 class="hero-title">Doorway<br><em>Games</em></h1>
+    <div class="hero-sub-title">Открой дверь в новый мир</div>
+    <div class="hero-desc">Мы создаём взрослые игры с глубоким нарративом, уникальной механикой и незабываемыми персонажами.</div>
+    <div class="hero-btns">
+      <button class="btn-p" onclick="document.getElementById('games').scrollIntoView({behavior:'smooth'})">Наши игры</button>
+      <button class="btn-g" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">О студии</button>
+    </div>
+  </div>
+  <div class="hero-scroll"><div class="scroll-bar"></div>Scroll</div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="inner">
+    <div class="sec-label">О студии</div>
+    <h2 class="sec-title">Мы — DW_Games.<br>Независимая студия.</h2>
+    <div class="about-grid">
+      <div>
+        <p class="about-p">Doorway Games — <strong>независимая студия разработки взрослых игр</strong>, основанная с одной целью: создавать опыт, который выходит за рамки ожидаемого. Каждый проект — это не просто игра, а целый мир со своей атмосферой, историей и механиками.</p>
+        <p class="about-p">Наши игры доступны в Steam и отличаются уникальным сочетанием <strong>зрелого контента с полноценным геймплеем</strong>. Мы верим, что взрослые игры могут быть одновременно глубокими, интересными и провокационными.</p>
+        <p class="about-p">Сейчас в нашем каталоге два релиза — <strong>Sex Shop Simulator: X-Ray Desire</strong> и <strong>Catch Me</strong> — и мы продолжаем работу над новыми проектами.</p>
+        <div class="about-tags">
+          <span class="tag">Simulation</span>
+          <span class="tag">Runner</span>
+          <span class="tag">NSFW</span>
+          <span class="tag">Steam</span>
+          <span class="tag">Indie</span>
+          <span class="tag">18+</span>
+        </div>
+      </div>
+      <div>
+        <div class="about-stats">
+          <div class="scard"><div class="snum">2</div><div class="slabel">Релиза в Steam</div></div>
+          <div class="scard"><div class="snum">343</div><div class="slabel">Подписчика</div></div>
+          <div class="scard"><div class="snum">18+</div><div class="slabel">Только для взрослых</div></div>
+          <div class="scard"><div class="snum">∞</div><div class="slabel">Идей в разработке</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- GAMES -->
+<section id="games">
+  <div class="inner">
+    <div class="games-hdr">
+      <div>
+        <div class="sec-label">Каталог</div>
+        <h2 class="sec-title">Наши игры</h2>
+      </div>
+      <button class="view-all" onclick="window.open('https://store.steampowered.com/search/?developer=DW_Games','_blank')">Все на Steam</button>
+    </div>
+    <div class="games-grid">
+
+      <!-- Game 1 -->
+      <div class="gc">
+        <div class="gc-img-wrap">
+          <div class="gc-bg1"></div>
+          <div class="gc-deco">
+            <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" width="200" height="200">
+              <circle cx="100" cy="100" r="80" stroke="#b366cc" stroke-width="0.5" stroke-dasharray="4 4"/>
+              <circle cx="100" cy="100" r="55" stroke="#b366cc" stroke-width="0.3"/>
+              <path d="M100 20 L100 180 M20 100 L180 100" stroke="#b366cc" stroke-width="0.3"/>
+              <circle cx="100" cy="100" r="12" fill="none" stroke="#c4883a" stroke-width="1"/>
+              <path d="M70 60 Q100 40 130 60 L130 140 Q100 160 70 140 Z" stroke="#b366cc" stroke-width="0.4" fill="none"/>
+            </svg>
+          </div>
+        </div>
+        <div class="gc-badge">В библиотеке</div>
+        <div class="gc-new">Dec 2025</div>
+        <div class="gc-overlay">
+          <div class="gc-genre">Simulation · Management · NSFW</div>
+          <div class="gc-title">Sex Shop Simulator:<br>X-Ray Desire</div>
+          <div class="gc-desc">Единственный симулятор секс-шопа с рентгеновским обнаружением краж. Управляй магазином, обслуживай покупателей и строй самый горячий бизнес в городе.</div>
+          <div class="gc-footer">
+            <div class="gc-price">280 ₽</div>
+            <button class="gc-btn" onclick="window.open('https://store.steampowered.com','_blank')">В Steam</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Game 2 -->
+      <div class="gc">
+        <div class="gc-img-wrap">
+          <div class="gc-bg2"></div>
+          <div class="gc-deco">
+            <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" width="200" height="200">
+              <rect x="30" y="30" width="140" height="140" stroke="#7a8ab0" stroke-width="0.5" stroke-dasharray="3 3"/>
+              <path d="M100 30 L170 100 L100 170 L30 100 Z" stroke="#8899cc" stroke-width="0.4" fill="none"/>
+              <circle cx="100" cy="100" r="30" stroke="#b366cc" stroke-width="0.5"/>
+              <path d="M60 100 Q100 60 140 100 Q100 140 60 100" stroke="#7a8ab0" stroke-width="0.4" fill="none"/>
+              <circle cx="100" cy="100" r="6" fill="#b366cc" opacity="0.5"/>
+            </svg>
+          </div>
+        </div>
+        <div class="gc-badge">В библиотеке</div>
+        <div class="gc-new">Jul 2025</div>
+        <div class="gc-overlay">
+          <div class="gc-genre">Runner · Parkour · NSFW</div>
+          <div class="gc-title">Catch Me</div>
+          <div class="gc-desc">Динамичный NSFW-раннер с элементами паркура. Мчись вперёд, прыгай через препятствия, собирай комбо и поднимайся в таблице лидеров.</div>
+          <div class="gc-footer">
+            <div class="gc-price">240 ₽</div>
+            <button class="gc-btn" onclick="window.open('https://store.steampowered.com','_blank')">В Steam</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="inner">
+    <div class="sec-label">Наш подход</div>
+    <h2 class="sec-title">Почему DW_Games</h2>
+    <div class="feat-grid">
+      <div class="feat">
+        <svg class="feat-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18 3 L33 18 L18 33 L3 18 Z" stroke="#b366cc" stroke-width="1" fill="none"/>
+          <circle cx="18" cy="18" r="6" stroke="#b366cc" stroke-width="1" fill="none"/>
+        </svg>
+        <div class="feat-title">Оригинальные механики</div>
+        <div class="feat-text">Каждая игра строится вокруг уникальной идеи. Рентген-детектор, паркур-комбо — мы не делаем клоны.</div>
+      </div>
+      <div class="feat">
+        <svg class="feat-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="4" width="28" height="28" rx="2" stroke="#b366cc" stroke-width="1" fill="none"/>
+          <path d="M10 18 L16 24 L26 12" stroke="#b366cc" stroke-width="1.2"/>
+        </svg>
+        <div class="feat-title">Полноценный геймплей</div>
+        <div class="feat-text">Зрелый контент — это часть игры, а не единственная её суть. Мы строим системы, в которые интересно играть.</div>
+      </div>
+      <div class="feat">
+        <svg class="feat-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="18" cy="18" r="14" stroke="#b366cc" stroke-width="1" fill="none"/>
+          <path d="M18 8 L18 18 L26 18" stroke="#b366cc" stroke-width="1.2"/>
+        </svg>
+        <div class="feat-title">Регулярные обновления</div>
+        <div class="feat-text">Мы поддерживаем наши игры патчами и расширениями. Купить один раз — получать удовольствие долго.</div>
+      </div>
+      <div class="feat">
+        <svg class="feat-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18 4 L20 14 L30 14 L22 20 L25 30 L18 24 L11 30 L14 20 L6 14 L16 14 Z" stroke="#b366cc" stroke-width="1" fill="none"/>
+        </svg>
+        <div class="feat-title">Честные цены</div>
+        <div class="feat-text">Доступные цены в Steam без подписок и скрытых платежей. Качественный опыт не должен стоить целое состояние.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- BLOG -->
+<section id="blog">
+  <div class="inner">
+    <div class="sec-label">Блог</div>
+    <h2 class="sec-title">Новости студии</h2>
+    <div class="blog-grid">
+      <div class="bc">
+        <div class="bc-date">26 декабря 2025</div>
+        <div class="bc-title">Релиз Sex Shop Simulator: X-Ray Desire</div>
+        <div class="bc-text">Наша новая игра вышла в Steam! Уникальная механика рентгена, менеджмент магазина и неожиданные покупатели — зомби, инопланетяне и обычные воры.</div>
+        <div class="bc-link">Читать далее</div>
+      </div>
+      <div class="bc">
+        <div class="bc-date">19 июля 2025</div>
+        <div class="bc-title">Catch Me — динамичный NSFW-раннер уже доступен</div>
+        <div class="bc-text">Наш первый релиз в Steam. Паркур, комбо-система и таблица лидеров делают игру захватывающей даже вне контекста взрослого контента.</div>
+        <div class="bc-link">Читать далее</div>
+      </div>
+      <div class="bc">
+        <div class="bc-date">Скоро</div>
+        <div class="bc-title">Что мы делаем дальше?</div>
+        <div class="bc-text">Мы работаем над следующим проектом. Пока держим детали в тайне, но уже можем сказать — это будет нечто совершенно новое для жанра.</div>
+        <div class="bc-link">Подпишись на обновления</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="inner">
+    <div class="contact-wrap">
+      <div class="contact-left">
+        <div class="sec-label">Контакт</div>
+        <h2 class="sec-title">Свяжитесь<br>с нами</h2>
+        <p>Хотите предложить сотрудничество, задать вопрос или просто сказать привет — мы всегда рады услышать от вас.</p>
+        <div class="contact-links">
+          <div class="cl-item">
+            <span class="cl-label">Steam</span>
+            <span class="cl-val">DW_Games</span>
+          </div>
+          <div class="cl-item">
+            <span class="cl-label">Платформа</span>
+            <span class="cl-val">Steam Store</span>
+          </div>
+          <div class="cl-item">
+            <span class="cl-label">Жанр</span>
+            <span class="cl-val">Adult / Indie Games</span>
+          </div>
+        </div>
+      </div>
+      <div class="contact-right">
+        <div class="form-group">
+          <label>Ваше имя</label>
+          <input type="text" placeholder="Как вас зовут?">
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" placeholder="your@email.com">
+        </div>
+        <div class="form-group">
+          <label>Тема</label>
+          <select>
+            <option>Сотрудничество</option>
+            <option>Вопрос об игре</option>
+            <option>Баг / репорт</option>
+            <option>Другое</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Сообщение</label>
+          <textarea rows="4" placeholder="Ваше сообщение..."></textarea>
+        </div>
+        <button class="form-submit" onclick="alert('Сообщение отправлено! Спасибо.')">Отправить сообщение</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-logo">DW<span>_</span>Games</div>
+      <div class="footer-links">
+        <a href="#about">О студии</a>
+        <a href="#games">Игры</a>
+        <a href="#blog">Блог</a>
+        <a href="#contact">Контакт</a>
+      </div>
+      <div class="age-badge">18+</div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 DW_Games · Doorway Games Studio · Все права защищены</div>
+      <div class="footer-copy">Только для совершеннолетних</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+const nav = document.getElementById('mainnav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+</script>
+
+</body>
+</html>
